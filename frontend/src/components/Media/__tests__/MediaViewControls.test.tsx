@@ -11,6 +11,7 @@ const renderControls = (onDelete?: () => void) =>
       onDelete={onDelete}
       isFavourite={false}
       isSlideshowActive={false}
+      canShowSlideshow={true}
       onToggleSlideshow={jest.fn()}
       onClose={jest.fn()}
     />,
@@ -42,5 +43,35 @@ describe('MediaViewControls delete button', () => {
       .map((button) => button.getAttribute('aria-label'));
 
     expect(labels.indexOf('Delete')).toBe(labels.indexOf('Open Folder') - 1);
+  });
+});
+
+describe('MediaViewControls slideshow button', () => {
+  test('is hidden when slideshow is not available', () => {
+    render(
+      <MediaViewControls
+        showInfo={false}
+        onToggleInfo={jest.fn()}
+        onToggleFavourite={jest.fn()}
+        onOpenFolder={jest.fn().mockResolvedValue(undefined)}
+        isFavourite={false}
+        isSlideshowActive={false}
+        canShowSlideshow={false}
+        onToggleSlideshow={jest.fn()}
+        onClose={jest.fn()}
+      />,
+    );
+
+    expect(
+      screen.queryByRole('button', { name: 'Toggle Slideshow' }),
+    ).not.toBeInTheDocument();
+  });
+
+  test('is visible when slideshow is available', () => {
+    renderControls();
+
+    expect(
+      screen.getByRole('button', { name: 'Toggle Slideshow' }),
+    ).toBeInTheDocument();
   });
 });
