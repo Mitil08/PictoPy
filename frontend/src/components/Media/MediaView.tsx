@@ -228,7 +228,6 @@ export function MediaView({
         onOpenFolder={handleOpenFolder}
         onDelete={type === 'image' ? handleOpenDeleteDialog : undefined}
         isSlideshowActive={isSlideshowActive}
-        canShowSlideshow={totalImages > 1}
         onToggleSlideshow={toggleSlideshow}
         onClose={handleClose}
         type={type}
